@@ -1,0 +1,4 @@
+const whatAreRemoteFunctions = "---\ntitle: What Are Remote Functions?\nmodule: 17\norder: 1\nconcepts:\n  - Server functions callable from client\n  - Type-safe, auto HTTP under hood\n  - Experimental, no static build\n---\n\n## Key Concepts\n\n- **Paradigm** — Call server function like local; SvelteKit generates HTTP + fetch\n- **Type-safe** — Args and return flow through\n- **Experimental** — APIs may change; evaluate for production\n\n## Teaching\n\nRemote functions are a new paradigm. Instead of load + fetch, you write async function getUserPurchases() and call it from a component. SvelteKit compiles it. Feels local, runs on server. Experimental—use for learning or new projects.\n\n## No Code Yet\n\nRead SvelteKit remote functions docs. Understand the concept.\n";
+export {
+  whatAreRemoteFunctions as default
+};

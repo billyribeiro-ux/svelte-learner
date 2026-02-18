@@ -1,0 +1,4 @@
+const serverSideQueries = '---\ntitle: Server-Side Queries\nmodule: 8\norder: 4\nconcepts:\n  - +page.server.ts load functions\n  - supabase.from().select()\n  - Row Level Security basics\n  - Error handling with error()\n---\n\n## Key Concepts\n\n- **Load on server** — Only `+page.server.ts` has access to Supabase service client\n- **Query modifiers** — `.eq()`, `.single()`, `.order()`\n- **RLS** — Policies control access at DB level; service role bypasses for now\n\n## Hands-On\n\nConvert `indicators/+page.ts` to `+page.server.ts`; fetch from Supabase. Convert `indicators/[slug]/+page.ts` to server load; fetch single indicator by slug. Use `error(404)` when not found.\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Replace static data with Supabase queries"\n```\n';
+export {
+  serverSideQueries as default
+};

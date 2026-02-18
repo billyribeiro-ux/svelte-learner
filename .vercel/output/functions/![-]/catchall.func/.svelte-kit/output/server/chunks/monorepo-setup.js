@@ -1,0 +1,4 @@
+const monorepoSetup = '---\ntitle: Monorepo and Project Setup\nmodule: 24\norder: 1\nconcepts:\n  - SvelteKit + Rust API in same repo\n  - pnpm for frontend, cargo for backend\n---\n\n## Key Concepts\n\n- **Monorepo** — configurator/ (SvelteKit) and configurator-api/ (Rust) side by side\n- **pnpm create svelte** — Scaffold SvelteKit project\n\n## Step 1: Create SvelteKit Project\n\n```bash\npnpm create svelte@latest configurator\ncd configurator && pnpm add @threlte/core @threlte/extras @threlte/gltf gsap @phosphor-icons/svelte\n```\n\n## Step 2: Create Rust API\n\n```bash\ncd .. && mkdir configurator-api && cd configurator-api\ncargo init && cargo add axum tokio sqlx serde serde_json\n```\n\n## Expected Output\n\n- Both projects run: `pnpm dev` and `cargo run`\n\n## Git Checkpoint\n\n```bash\ngit init && git add . && git commit -m "Init configurator monorepo"\n```\n';
+export {
+  monorepoSetup as default
+};

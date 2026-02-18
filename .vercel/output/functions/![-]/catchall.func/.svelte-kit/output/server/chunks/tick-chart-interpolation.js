@@ -1,0 +1,4 @@
+const tickChartInterpolation = '---\ntitle: tick() for Chart Interpolation\nmodule: 20\norder: 5\nconcepts:\n  - tick() from svelte\n  - Run before paint\n  - Smooth price interpolation\n---\n\n## Key Concepts\n\n- **tick()** — Returns a promise that resolves after Svelte has applied pending state changes\n- **Before paint** — Use `tick()` to update interpolated value before the browser paints\n\n## Step 1: PriceChart Component\n\nWhen `targetPrice` changes, use `tick()` then update `currentPrice` toward target. This runs before paint, so the chart animates smoothly.\n\n## Expected Output\n\n- Price updates interpolate smoothly instead of jumping\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add tick() for chart interpolation"\n```\n';
+export {
+  tickChartInterpolation as default
+};

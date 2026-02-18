@@ -1,0 +1,4 @@
+const environmentVariables = "---\ntitle: Environment Variables and Configuration\n---\n\n## .env Files\n\nNever commit `.env` to git. Add to `.gitignore`. Create `.env.example` to document required variables:\n\n```plaintext\nPUBLIC_ANALYTICS_ID=\nNEWSLETTER_API_KEY=\n```\n\n## SvelteKit Env Modules\n\n- `$env/static/private` — Build-time, server-only\n- `$env/static/public` — Build-time, exposed to client (prefix with `PUBLIC_`)\n- `$env/dynamic/private` — Runtime, server\n- `$env/dynamic/public` — Runtime, client\n\n## Usage\n\n```typescript\nimport { NEWSLETTER_API_KEY } from '$env/static/private';\nimport { PUBLIC_ANALYTICS_ID } from '$env/static/public';\n```\n\n## Security\n\nNever expose API keys to the client. Use server-side routes (`+page.server.ts`, `+server.ts`) for secrets.\n\n## Hands-On\n\nSet up env vars for newsletter API and contact form. Use them in server routes only.\n";
+export {
+  environmentVariables as default
+};

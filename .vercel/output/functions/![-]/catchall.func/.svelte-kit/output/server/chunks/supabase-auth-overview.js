@@ -1,0 +1,4 @@
+const supabaseAuthOverview = "---\ntitle: Supabase Auth Overview\nmodule: 9\norder: 1\nconcepts:\n  - Email/password authentication\n  - OAuth (Google, GitHub)\n  - JWT session in HTTP-only cookie\n  - getUser(), signInWithPassword, signUp, signOut\n---\n\n## Key Concepts\n\n- **Authentication** — Proving who you are\n- **Session** — JWT in HTTP-only cookie (XSS-safe)\n- **getUser()** — Server-side session validation from cookies\n\n## Teaching\n\nSupabase handles password hashing, session tokens, and secure storage. The session is a JWT stored in an HTTP-only cookie—JavaScript cannot read it, preventing XSS from stealing sessions. On the server, we call `getUser()` to validate the cookie and get the current user.\n\n## No Code Yet\n\nRead Supabase Auth docs. Understand the sign-up, sign-in, and session flow before implementing.\n";
+export {
+  supabaseAuthOverview as default
+};

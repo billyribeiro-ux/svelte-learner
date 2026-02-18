@@ -1,0 +1,4 @@
+const seoMeta = "---\ntitle: SEO and Meta Tags\n---\n\n## SEO Component\n\nCreate `SEO.svelte` that sets:\n- Title, description\n- Open Graph (og:title, og:description, og:image)\n- Twitter Card\n- Canonical URL\n\n## Structured Data (JSON-LD)\n\nAdd schema for Organization, Course, or Product. Helps rich results in Google.\n\n## sitemap.xml and robots.txt\n\n- `src/routes/sitemap.xml/+server.ts` — Generate sitemap\n- `src/routes/robots.txt/+server.ts` — Allow crawlers\n\n## Google Feb 2026 Priorities\n\n- **E-E-A-T** — Author credentials, transparent attribution\n- **Topical authority** — Deep, interlinked content\n- **Originality** — Unique insights, not generic summaries\n\n## Hands-On\n\nAdd SEO component to all pages. Implement sitemap and robots. Audit heading hierarchy and alt text.\n";
+export {
+  seoMeta as default
+};

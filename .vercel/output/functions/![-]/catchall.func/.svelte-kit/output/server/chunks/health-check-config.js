@@ -1,0 +1,4 @@
+const healthCheckConfig = '---\ntitle: Health Check and Config\nmodule: 18\norder: 6\nconcepts:\n  - Health endpoint\n  - Database ping\n  - Config from env\n---\n\n## Key Concepts\n\n- **Health check** — `/health` returns 200 if server and DB are okay; used by load balancers and Kubernetes\n- **Config** — Read `PORT`, `DATABASE_URL`, `CORS_ORIGIN` from env at startup\n\n## Step 1: Health Handler\n\nAdd `GET /health` that pings the database (e.g. `SELECT 1`). Return `{"status":"ok"}` or 503 if DB is down.\n\n## Step 2: Config Struct\n\nCreate a `Config` struct with fields from env. Use `std::env::var` or `dotenvy`. Validate required vars at startup.\n\n## Expected Output\n\n- `GET /health` returns 200 and `{"status":"ok"}` when DB is up\n- Server binds to port from env (default 3000)\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add health check and config"\n```\n';
+export {
+  healthCheckConfig as default
+};

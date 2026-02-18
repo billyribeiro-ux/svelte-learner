@@ -1,0 +1,43 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"src": "/_app/immutable/.+",
+			"headers": {
+				"cache-control": "public, immutable, max-age=31536000"
+			}
+		},
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/?(?:/__data.json)?$",
+			"dest": "/"
+		},
+		{
+			"src": "^/advanced1/?(?:/__data.json)?$",
+			"dest": "/advanced1"
+		},
+		{
+			"src": "^/advanced2/?(?:/__data.json)?$",
+			"dest": "/advanced2"
+		},
+		{
+			"src": "^/beginner/?(?:/__data.json)?$",
+			"dest": "/beginner"
+		},
+		{
+			"src": "^/intermediate/?(?:/__data.json)?$",
+			"dest": "/intermediate"
+		},
+		{
+			"src": "^/([^/]+?)/module/([^/]+?)/lesson/([^/]+?)/?(?:/__data.json)?$",
+			"dest": "/[phase]/module/[moduleId]/lesson/[slug]"
+		},
+		{
+			"src": "/.*",
+			"dest": "/![-]/catchall"
+		}
+	],
+	"overrides": {}
+}

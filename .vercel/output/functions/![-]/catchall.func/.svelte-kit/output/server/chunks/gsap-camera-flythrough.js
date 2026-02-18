@@ -1,0 +1,4 @@
+const gsapCameraFlythrough = '---\ntitle: GSAP Camera Fly-Through\nmodule: 21\norder: 5\nconcepts:\n  - GSAP.to for camera position\n  - $effect on symbol change\n  - Animate camera to new viewpoint\n---\n\n## Key Concepts\n\n- **GSAP.to(camera.position, {...})** — Animate camera to new position\n- **$effect** — When `symbol` changes, run timeline; teardown kills animation if component unmounts mid-animation\n\n## Step 1: Camera Animation\n\nIn Chart3D, `$effect` that watches `symbol`. When it changes, GSAP animates camera to a new angle (e.g. slight orbit). Return teardown to kill timeline.\n\n## Expected Output\n\n- Switching symbol triggers camera fly-through\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add GSAP camera fly-through"\n```\n';
+export {
+  gsapCameraFlythrough as default
+};

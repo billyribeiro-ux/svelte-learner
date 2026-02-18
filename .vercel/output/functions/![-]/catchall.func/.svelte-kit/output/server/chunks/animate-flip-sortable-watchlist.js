@@ -1,0 +1,4 @@
+const animateFlipSortableWatchlist = '---\ntitle: animate:flip for Sortable Watchlist\nmodule: 20\norder: 2\nconcepts:\n  - animate:flip from svelte/animate\n  - Keyed each block\n  - FLIP: First, Last, Invert, Play\n---\n\n## Key Concepts\n\n- **animate:flip** — Animates elements when their position changes in a keyed `{#each}`\n- **Key** — Must use `(item.id)` or similar so Svelte tracks identity\n\n## Step 1: WatchlistItem with animate:flip\n\nEach item in `{#each items as item (item.id)}` gets `animate:flip={{ duration: 200 }}`. Reordering the array triggers smooth transitions.\n\n## Expected Output\n\n- Drag to reorder; items animate to new positions\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add animate:flip for sortable watchlist"\n```\n';
+export {
+  animateFlipSortableWatchlist as default
+};

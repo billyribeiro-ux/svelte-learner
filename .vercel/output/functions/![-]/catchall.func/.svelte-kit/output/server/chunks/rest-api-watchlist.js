@@ -1,0 +1,4 @@
+const restApiWatchlist = '---\ntitle: REST API: Watchlist\nmodule: 18\norder: 4\nconcepts:\n  - CRUD handlers\n  - User context (header or mock)\n  - SQLx migrations for new tables\n---\n\n## Key Concepts\n\n- **CRUD** — Create, Read, Update, Delete for watchlist items\n- **user_id** — For now, from `X-User-Id` header or mock; auth comes later\n\n## Step 1: Migration\n\n```bash\nsqlx migrate add create_watchlist\n```\n\nCreate `watchlist` table with `user_id`, `symbol_id`, `sort_order`, `created_at`.\n\n## Step 2: Handlers\n\nAdd handlers: `get_watchlist`, `add_to_watchlist`, `remove_from_watchlist`, `reorder_watchlist`. Use `Header` extractor for `X-User-Id` or default to a test user.\n\n## Expected Output\n\n- `GET /api/watchlist` returns user\'s symbols\n- `POST /api/watchlist` adds a symbol\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add watchlist CRUD API"\n```\n';
+export {
+  restApiWatchlist as default
+};

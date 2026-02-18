@@ -1,0 +1,4 @@
+const errorHandling = "---\ntitle: Error Handling and Loading States\n---\n\n## +error.svelte\n\nCreate a custom error page. It receives `$page.error` and `$page.status`:\n\n```svelte\n<script lang=\"ts\">\n  import { page } from '$app/stores';\n<\/script>\n\n<h1>{$page.status}</h1>\n<p>{$page.error?.message}</p>\n```\n\n## Nested Error Boundaries\n\nErrors bubble to the nearest `+error.svelte`. Use nested layouts for scoped error handling.\n\n## Loading States\n\nSvelteKit provides loading indicators. Use `{#await}` in templates for client-side async:\n\n```svelte\n{#await somePromise}\n  <p>Loading...</p>\n{:then data}\n  <Display {data} />\n{:catch err}\n  <p>Error: {err.message}</p>\n{/await}\n```\n\n## onNavigate and afterNavigate\n\nFrom `$app/navigation`—run code when navigating (e.g., show a progress bar).\n\n## Hands-On\n\nAdd custom 404 and 500 error pages. Add loading transitions between routes.\n";
+export {
+  errorHandling as default
+};

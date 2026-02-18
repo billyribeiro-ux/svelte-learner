@@ -1,0 +1,4 @@
+const axumWebsocketHandler = '---\ntitle: Axum WebSocket Handler\nmodule: 19\norder: 1\nconcepts:\n  - WebSocketUpgrade\n  - tokio-tungstenite\n  - Message loop\n---\n\n## Key Concepts\n\n- **WebSocketUpgrade** — Axum extractor that upgrades HTTP to WebSocket\n- **tokio-tungstenite** — Async WebSocket implementation\n\n## Step 1: Add Dependency\n\n```bash\ncargo add tokio-tungstenite axum --features axum/ws\n```\n\n## Step 2: Create ws.rs\n\nImplement `ws_handler` that accepts `WebSocketUpgrade`, performs the upgrade, and runs a message loop (receive/send).\n\n## Expected Output\n\n- Client can connect to `ws://localhost:3000/ws`\n- Server echoes or processes messages\n\n## Git Checkpoint\n\n```bash\ngit add .\ngit commit -m "Add Axum WebSocket handler"\n```\n';
+export {
+  axumWebsocketHandler as default
+};

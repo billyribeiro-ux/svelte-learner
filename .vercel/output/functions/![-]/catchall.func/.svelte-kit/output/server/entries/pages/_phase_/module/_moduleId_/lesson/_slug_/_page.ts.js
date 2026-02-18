@@ -1,0 +1,213 @@
+import { error } from "@sveltejs/kit";
+import { C as CURRICULUM, g as getLesson, a as getNextLesson, b as getPrevLesson, l as lessonPath } from "../../../../../../../chunks/curriculum.js";
+const contentModules = /* @__PURE__ */ Object.assign({
+  "/content/advanced1/module-18/cors-error-handling.md": () => import("../../../../../../../chunks/cors-error-handling.js").then((m) => m["default"]),
+  "/content/advanced1/module-18/health-check-config.md": () => import("../../../../../../../chunks/health-check-config.js").then((m) => m["default"]),
+  "/content/advanced1/module-18/rest-api-symbols-ohlcv.md": () => import("../../../../../../../chunks/rest-api-symbols-ohlcv.js").then((m) => m["default"]),
+  "/content/advanced1/module-18/rest-api-watchlist.md": () => import("../../../../../../../chunks/rest-api-watchlist.js").then((m) => m["default"]),
+  "/content/advanced1/module-18/rust-project-setup.md": () => import("../../../../../../../chunks/rust-project-setup.js").then((m) => m["default"]),
+  "/content/advanced1/module-18/sqlx-setup-migrations.md": () => import("../../../../../../../chunks/sqlx-setup-migrations.js").then((m) => m["default"]),
+  "/content/advanced1/module-19/axum-websocket-handler.md": () => import("../../../../../../../chunks/axum-websocket-handler.js").then((m) => m["default"]),
+  "/content/advanced1/module-19/broadcast-tokio-channels.md": () => import("../../../../../../../chunks/broadcast-tokio-channels.js").then((m) => m["default"]),
+  "/content/advanced1/module-19/reconnection-backoff.md": () => import("../../../../../../../chunks/reconnection-backoff.js").then((m) => m["default"]),
+  "/content/advanced1/module-19/svelte-websocket-client.md": () => import("../../../../../../../chunks/svelte-websocket-client.js").then((m) => m["default"]),
+  "/content/advanced1/module-19/websocket-message-protocol.md": () => import("../../../../../../../chunks/websocket-message-protocol.js").then((m) => m["default"]),
+  "/content/advanced1/module-20/animate-flip-sortable-watchlist.md": () => import("../../../../../../../chunks/animate-flip-sortable-watchlist.js").then((m) => m["default"]),
+  "/content/advanced1/module-20/effect-gsap-scrolltrigger.md": () => import("../../../../../../../chunks/effect-gsap-scrolltrigger.js").then((m) => m["default"]),
+  "/content/advanced1/module-20/tick-chart-interpolation.md": () => import("../../../../../../../chunks/tick-chart-interpolation.js").then((m) => m["default"]),
+  "/content/advanced1/module-20/transitions-fly-fade.md": () => import("../../../../../../../chunks/transitions-fly-fade.js").then((m) => m["default"]),
+  "/content/advanced1/module-20/view-transitions-api.md": () => import("../../../../../../../chunks/view-transitions-api.js").then((m) => m["default"]),
+  "/content/advanced1/module-21/candlestick-geometry.md": () => import("../../../../../../../chunks/candlestick-geometry.js").then((m) => m["default"]),
+  "/content/advanced1/module-21/gsap-camera-flythrough.md": () => import("../../../../../../../chunks/gsap-camera-flythrough.js").then((m) => m["default"]),
+  "/content/advanced1/module-21/state-driven-updates.md": () => import("../../../../../../../chunks/state-driven-updates.js").then((m) => m["default"]),
+  "/content/advanced1/module-21/threlte-scene-setup.md": () => import("../../../../../../../chunks/threlte-scene-setup.js").then((m) => m["default"]),
+  "/content/advanced1/module-21/volume-surface.md": () => import("../../../../../../../chunks/volume-surface.js").then((m) => m["default"]),
+  "/content/advanced1/module-22/performance-will-change.md": () => import("../../../../../../../chunks/performance-will-change.js").then((m) => m["default"]),
+  "/content/advanced1/module-22/prefers-reduced-motion.md": () => import("../../../../../../../chunks/prefers-reduced-motion.js").then((m) => m["default"]),
+  "/content/advanced1/module-22/scrolltrigger-pinning.md": () => import("../../../../../../../chunks/scrolltrigger-pinning.js").then((m) => m["default"]),
+  "/content/advanced1/module-22/scrubbed-timeline.md": () => import("../../../../../../../chunks/scrubbed-timeline.js").then((m) => m["default"]),
+  "/content/advanced1/module-23/deployment.md": () => import("../../../../../../../chunks/deployment.js").then((m) => m["default"]),
+  "/content/advanced1/module-23/docker-compose.md": () => import("../../../../../../../chunks/docker-compose.js").then((m) => m["default"]),
+  "/content/advanced1/module-23/health-metrics.md": () => import("../../../../../../../chunks/health-metrics.js").then((m) => m["default"]),
+  "/content/advanced1/module-23/integration-tests.md": () => import("../../../../../../../chunks/integration-tests.js").then((m) => m["default"]),
+  "/content/advanced1/module-23/structured-logging.md": () => import("../../../../../../../chunks/structured-logging.js").then((m) => m["default"]),
+  "/content/advanced2/module-24/monorepo-setup.md": () => import("../../../../../../../chunks/monorepo-setup.js").then((m) => m["default"]),
+  "/content/advanced2/module-24/product-schema.md": () => import("../../../../../../../chunks/product-schema.js").then((m) => m["default"]),
+  "/content/advanced2/module-24/rest-api-products.md": () => import("../../../../../../../chunks/rest-api-products.js").then((m) => m["default"]),
+  "/content/advanced2/module-24/rest-api-quote.md": () => import("../../../../../../../chunks/rest-api-quote.js").then((m) => m["default"]),
+  "/content/advanced2/module-24/sveltekit-data-loading.md": () => import("../../../../../../../chunks/sveltekit-data-loading.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/gltf-loading.md": () => import("../../../../../../../chunks/gltf-loading.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/hdri-environment.md": () => import("../../../../../../../chunks/hdri-environment.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/lod-texture-streaming.md": () => import("../../../../../../../chunks/lod-texture-streaming.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/material-color-swaps.md": () => import("../../../../../../../chunks/material-color-swaps.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/scene-camera-lighting.md": () => import("../../../../../../../chunks/scene-camera-lighting.js").then((m) => m["default"]),
+  "/content/advanced2/module-25/state-driven-model-updates.md": () => import("../../../../../../../chunks/state-driven-model-updates.js").then((m) => m["default"]),
+  "/content/advanced2/module-26/camera-flythrough.md": () => import("../../../../../../../chunks/camera-flythrough.js").then((m) => m["default"]),
+  "/content/advanced2/module-26/interactive-hotspots.md": () => import("../../../../../../../chunks/interactive-hotspots.js").then((m) => m["default"]),
+  "/content/advanced2/module-26/object-animation.md": () => import("../../../../../../../chunks/object-animation.js").then((m) => m["default"]),
+  "/content/advanced2/module-26/scrolltrigger-scroll-explore.md": () => import("../../../../../../../chunks/scrolltrigger-scroll-explore.js").then((m) => m["default"]),
+  "/content/advanced2/module-26/timeline-sequencing.md": () => import("../../../../../../../chunks/timeline-sequencing.js").then((m) => m["default"]),
+  "/content/advanced2/module-27/animate-flip-option-cards.md": () => import("../../../../../../../chunks/animate-flip-option-cards.js").then((m) => m["default"]),
+  "/content/advanced2/module-27/derived-cascading-options.md": () => import("../../../../../../../chunks/derived-cascading-options.js").then((m) => m["default"]),
+  "/content/advanced2/module-27/form-persistence.md": () => import("../../../../../../../chunks/form-persistence.js").then((m) => m["default"]),
+  "/content/advanced2/module-27/shareable-config-links.md": () => import("../../../../../../../chunks/shareable-config-links.js").then((m) => m["default"]),
+  "/content/advanced2/module-27/url-state-sync.md": () => import("../../../../../../../chunks/url-state-sync.js").then((m) => m["default"]),
+  "/content/advanced2/module-28/keyboard-aria.md": () => import("../../../../../../../chunks/keyboard-aria.js").then((m) => m["default"]),
+  "/content/advanced2/module-28/lighthouse-bundle-splitting.md": () => import("../../../../../../../chunks/lighthouse-bundle-splitting.js").then((m) => m["default"]),
+  "/content/advanced2/module-28/model-lod-frustum.md": () => import("../../../../../../../chunks/model-lod-frustum.js").then((m) => m["default"]),
+  "/content/advanced2/module-28/reduced-motion-fallbacks.md": () => import("../../../../../../../chunks/reduced-motion-fallbacks.js").then((m) => m["default"]),
+  "/content/advanced2/module-29/docker-deployment.md": () => import("../../../../../../../chunks/docker-deployment.js").then((m) => m["default"]),
+  "/content/advanced2/module-29/e2e-tests.md": () => import("../../../../../../../chunks/e2e-tests.js").then((m) => m["default"]),
+  "/content/advanced2/module-29/pdf-summary-generation.md": () => import("../../../../../../../chunks/pdf-summary-generation.js").then((m) => m["default"]),
+  "/content/advanced2/module-29/pricing-rules-engine.md": () => import("../../../../../../../chunks/pricing-rules-engine.js").then((m) => m["default"]),
+  "/content/advanced2/module-29/quote-validation.md": () => import("../../../../../../../chunks/quote-validation.js").then((m) => m["default"]),
+  "/content/beginner/module-0/git-fundamentals.md": () => import("../../../../../../../chunks/git-fundamentals.js").then((m) => m["default"]),
+  "/content/beginner/module-0/how-the-web-works.md": () => import("../../../../../../../chunks/how-the-web-works.js").then((m) => m["default"]),
+  "/content/beginner/module-0/how-to-think-like-a-developer.md": () => import("../../../../../../../chunks/how-to-think-like-a-developer.js").then((m) => m["default"]),
+  "/content/beginner/module-0/reading-errors.md": () => import("../../../../../../../chunks/reading-errors.js").then((m) => m["default"]),
+  "/content/beginner/module-0/setting-up-your-environment.md": () => import("../../../../../../../chunks/setting-up-your-environment.js").then((m) => m["default"]),
+  "/content/beginner/module-0/what-is-programming.md": () => import("../../../../../../../chunks/what-is-programming.js").then((m) => m["default"]),
+  "/content/beginner/module-1/forms-and-inputs.md": () => import("../../../../../../../chunks/forms-and-inputs.js").then((m) => m["default"]),
+  "/content/beginner/module-1/links-and-images.md": () => import("../../../../../../../chunks/links-and-images.js").then((m) => m["default"]),
+  "/content/beginner/module-1/semantic-html.md": () => import("../../../../../../../chunks/semantic-html.js").then((m) => m["default"]),
+  "/content/beginner/module-1/tables-and-media.md": () => import("../../../../../../../chunks/tables-and-media.js").then((m) => m["default"]),
+  "/content/beginner/module-1/text-and-content-elements.md": () => import("../../../../../../../chunks/text-and-content-elements.js").then((m) => m["default"]),
+  "/content/beginner/module-1/your-first-html-page.md": () => import("../../../../../../../chunks/your-first-html-page.js").then((m) => m["default"]),
+  "/content/beginner/module-2/box-model.md": () => import("../../../../../../../chunks/box-model.js").then((m) => m["default"]),
+  "/content/beginner/module-2/css-fundamentals.md": () => import("../../../../../../../chunks/css-fundamentals.js").then((m) => m["default"]),
+  "/content/beginner/module-2/css-grid.md": () => import("../../../../../../../chunks/css-grid.js").then((m) => m["default"]),
+  "/content/beginner/module-2/flexbox.md": () => import("../../../../../../../chunks/flexbox.js").then((m) => m["default"]),
+  "/content/beginner/module-2/responsive-design.md": () => import("../../../../../../../chunks/responsive-design.js").then((m) => m["default"]),
+  "/content/beginner/module-2/selectors-specificity.md": () => import("../../../../../../../chunks/selectors-specificity.js").then((m) => m["default"]),
+  "/content/beginner/module-2/transitions-animation.md": () => import("../../../../../../../chunks/transitions-animation.js").then((m) => m["default"]),
+  "/content/beginner/module-3/arrays.md": () => import("../../../../../../../chunks/arrays.js").then((m) => m["default"]),
+  "/content/beginner/module-3/async-javascript.md": () => import("../../../../../../../chunks/async-javascript.js").then((m) => m["default"]),
+  "/content/beginner/module-3/javascript-basics.md": () => import("../../../../../../../chunks/javascript-basics.js").then((m) => m["default"]),
+  "/content/beginner/module-3/modern-javascript.md": () => import("../../../../../../../chunks/modern-javascript.js").then((m) => m["default"]),
+  "/content/beginner/module-3/objects.md": () => import("../../../../../../../chunks/objects.js").then((m) => m["default"]),
+  "/content/beginner/module-3/the-dom.md": () => import("../../../../../../../chunks/the-dom.js").then((m) => m["default"]),
+  "/content/beginner/module-4/basic-types.md": () => import("../../../../../../../chunks/basic-types.js").then((m) => m["default"]),
+  "/content/beginner/module-4/generics-utilities.md": () => import("../../../../../../../chunks/generics-utilities.js").then((m) => m["default"]),
+  "/content/beginner/module-4/interfaces-types.md": () => import("../../../../../../../chunks/interfaces-types.js").then((m) => m["default"]),
+  "/content/beginner/module-4/why-typescript.md": () => import("../../../../../../../chunks/why-typescript.js").then((m) => m["default"]),
+  "/content/beginner/module-5/composition-events.md": () => import("../../../../../../../chunks/composition-events.js").then((m) => m["default"]),
+  "/content/beginner/module-5/control-flow-templates.md": () => import("../../../../../../../chunks/control-flow-templates.js").then((m) => m["default"]),
+  "/content/beginner/module-5/derived-state.md": () => import("../../../../../../../chunks/derived-state.js").then((m) => m["default"]),
+  "/content/beginner/module-5/props.md": () => import("../../../../../../../chunks/props.js").then((m) => m["default"]),
+  "/content/beginner/module-5/reactivity-state.md": () => import("../../../../../../../chunks/reactivity-state.js").then((m) => m["default"]),
+  "/content/beginner/module-5/side-effects-effect.md": () => import("../../../../../../../chunks/side-effects-effect.js").then((m) => m["default"]),
+  "/content/beginner/module-5/snippets.md": () => import("../../../../../../../chunks/snippets.js").then((m) => m["default"]),
+  "/content/beginner/module-5/stores.md": () => import("../../../../../../../chunks/stores.js").then((m) => m["default"]),
+  "/content/beginner/module-5/styling.md": () => import("../../../../../../../chunks/styling.js").then((m) => m["default"]),
+  "/content/beginner/module-5/what-is-svelte.md": () => import("../../../../../../../chunks/what-is-svelte.js").then((m) => m["default"]),
+  "/content/beginner/module-5/your-first-component.md": () => import("../../../../../../../chunks/your-first-component.js").then((m) => m["default"]),
+  "/content/beginner/module-6/api-routes.md": () => import("../../../../../../../chunks/api-routes.js").then((m) => m["default"]),
+  "/content/beginner/module-6/environment-variables.md": () => import("../../../../../../../chunks/environment-variables.js").then((m) => m["default"]),
+  "/content/beginner/module-6/error-handling.md": () => import("../../../../../../../chunks/error-handling.js").then((m) => m["default"]),
+  "/content/beginner/module-6/form-actions.md": () => import("../../../../../../../chunks/form-actions.js").then((m) => m["default"]),
+  "/content/beginner/module-6/layouts-navigation.md": () => import("../../../../../../../chunks/layouts-navigation.js").then((m) => m["default"]),
+  "/content/beginner/module-6/loading-data.md": () => import("../../../../../../../chunks/loading-data.js").then((m) => m["default"]),
+  "/content/beginner/module-6/project-structure.md": () => import("../../../../../../../chunks/project-structure.js").then((m) => m["default"]),
+  "/content/beginner/module-7/about-page.md": () => import("../../../../../../../chunks/about-page.js").then((m) => m["default"]),
+  "/content/beginner/module-7/accessibility.md": () => import("../../../../../../../chunks/accessibility.js").then((m) => m["default"]),
+  "/content/beginner/module-7/contact-page.md": () => import("../../../../../../../chunks/contact-page.js").then((m) => m["default"]),
+  "/content/beginner/module-7/deployment.md": () => import("../../../../../../../chunks/deployment2.js").then((m) => m["default"]),
+  "/content/beginner/module-7/faq-newsletter-cta.md": () => import("../../../../../../../chunks/faq-newsletter-cta.js").then((m) => m["default"]),
+  "/content/beginner/module-7/features-showcase.md": () => import("../../../../../../../chunks/features-showcase.js").then((m) => m["default"]),
+  "/content/beginner/module-7/hero-intro.md": () => import("../../../../../../../chunks/hero-intro.js").then((m) => m["default"]),
+  "/content/beginner/module-7/indicator-detail.md": () => import("../../../../../../../chunks/indicator-detail.js").then((m) => m["default"]),
+  "/content/beginner/module-7/indicators-page.md": () => import("../../../../../../../chunks/indicators-page.js").then((m) => m["default"]),
+  "/content/beginner/module-7/layout-navigation.md": () => import("../../../../../../../chunks/layout-navigation.js").then((m) => m["default"]),
+  "/content/beginner/module-7/performance.md": () => import("../../../../../../../chunks/performance.js").then((m) => m["default"]),
+  "/content/beginner/module-7/seo-meta.md": () => import("../../../../../../../chunks/seo-meta.js").then((m) => m["default"]),
+  "/content/beginner/module-7/setup-architecture.md": () => import("../../../../../../../chunks/setup-architecture.js").then((m) => m["default"]),
+  "/content/intermediate/module-10/layout-group-for-auth.md": () => import("../../../../../../../chunks/layout-group-for-auth.js").then((m) => m["default"]),
+  "/content/intermediate/module-10/protecting-api-routes.md": () => import("../../../../../../../chunks/protecting-api-routes.js").then((m) => m["default"]),
+  "/content/intermediate/module-10/redirect-to-login.md": () => import("../../../../../../../chunks/redirect-to-login.js").then((m) => m["default"]),
+  "/content/intermediate/module-10/role-based-access.md": () => import("../../../../../../../chunks/role-based-access.js").then((m) => m["default"]),
+  "/content/intermediate/module-11/checkout-session-one-time.md": () => import("../../../../../../../chunks/checkout-session-one-time.js").then((m) => m["default"]),
+  "/content/intermediate/module-11/stripe-setup.md": () => import("../../../../../../../chunks/stripe-setup.js").then((m) => m["default"]),
+  "/content/intermediate/module-11/subscriptions.md": () => import("../../../../../../../chunks/subscriptions.js").then((m) => m["default"]),
+  "/content/intermediate/module-11/success-and-cancel-urls.md": () => import("../../../../../../../chunks/success-and-cancel-urls.js").then((m) => m["default"]),
+  "/content/intermediate/module-11/webhooks.md": () => import("../../../../../../../chunks/webhooks.js").then((m) => m["default"]),
+  "/content/intermediate/module-12/dashboard-license-keys.md": () => import("../../../../../../../chunks/dashboard-license-keys.js").then((m) => m["default"]),
+  "/content/intermediate/module-12/dashboard-my-purchases.md": () => import("../../../../../../../chunks/dashboard-my-purchases.js").then((m) => m["default"]),
+  "/content/intermediate/module-12/gated-download-routes.md": () => import("../../../../../../../chunks/gated-download-routes.js").then((m) => m["default"]),
+  "/content/intermediate/module-12/license-key-generation.md": () => import("../../../../../../../chunks/license-key-generation.js").then((m) => m["default"]),
+  "/content/intermediate/module-13/dashboard-layout.md": () => import("../../../../../../../chunks/dashboard-layout.js").then((m) => m["default"]),
+  "/content/intermediate/module-13/profile-editing.md": () => import("../../../../../../../chunks/profile-editing.js").then((m) => m["default"]),
+  "/content/intermediate/module-13/purchases-list.md": () => import("../../../../../../../chunks/purchases-list.js").then((m) => m["default"]),
+  "/content/intermediate/module-13/subscription-status.md": () => import("../../../../../../../chunks/subscription-status.js").then((m) => m["default"]),
+  "/content/intermediate/module-14/admin-layout-and-guard.md": () => import("../../../../../../../chunks/admin-layout-and-guard.js").then((m) => m["default"]),
+  "/content/intermediate/module-14/indicator-management-optional.md": () => import("../../../../../../../chunks/indicator-management-optional.js").then((m) => m["default"]),
+  "/content/intermediate/module-14/sales-overview.md": () => import("../../../../../../../chunks/sales-overview.js").then((m) => m["default"]),
+  "/content/intermediate/module-14/subscriber-management.md": () => import("../../../../../../../chunks/subscriber-management.js").then((m) => m["default"]),
+  "/content/intermediate/module-15/email-provider-setup.md": () => import("../../../../../../../chunks/email-provider-setup.js").then((m) => m["default"]),
+  "/content/intermediate/module-15/email-templates.md": () => import("../../../../../../../chunks/email-templates.js").then((m) => m["default"]),
+  "/content/intermediate/module-15/purchase-confirmation-email.md": () => import("../../../../../../../chunks/purchase-confirmation-email.js").then((m) => m["default"]),
+  "/content/intermediate/module-15/sending-from-server.md": () => import("../../../../../../../chunks/sending-from-server.js").then((m) => m["default"]),
+  "/content/intermediate/module-16/custom-transition-css.md": () => import("../../../../../../../chunks/custom-transition-css.js").then((m) => m["default"]),
+  "/content/intermediate/module-16/prefers-reduced-motion.md": () => import("../../../../../../../chunks/prefers-reduced-motion2.js").then((m) => m["default"]),
+  "/content/intermediate/module-16/view-transition-name-shared-elements.md": () => import("../../../../../../../chunks/view-transition-name-shared-elements.js").then((m) => m["default"]),
+  "/content/intermediate/module-16/view-transitions-api.md": () => import("../../../../../../../chunks/view-transitions-api2.js").then((m) => m["default"]),
+  "/content/intermediate/module-17/query-form-command.md": () => import("../../../../../../../chunks/query-form-command.js").then((m) => m["default"]),
+  "/content/intermediate/module-17/setting-up-remote-functions.md": () => import("../../../../../../../chunks/setting-up-remote-functions.js").then((m) => m["default"]),
+  "/content/intermediate/module-17/validation-with-zod.md": () => import("../../../../../../../chunks/validation-with-zod.js").then((m) => m["default"]),
+  "/content/intermediate/module-17/what-are-remote-functions.md": () => import("../../../../../../../chunks/what-are-remote-functions.js").then((m) => m["default"]),
+  "/content/intermediate/module-8/migrating-indicator-data.md": () => import("../../../../../../../chunks/migrating-indicator-data.js").then((m) => m["default"]),
+  "/content/intermediate/module-8/migrations.md": () => import("../../../../../../../chunks/migrations.js").then((m) => m["default"]),
+  "/content/intermediate/module-8/schema-design.md": () => import("../../../../../../../chunks/schema-design.js").then((m) => m["default"]),
+  "/content/intermediate/module-8/server-side-queries.md": () => import("../../../../../../../chunks/server-side-queries.js").then((m) => m["default"]),
+  "/content/intermediate/module-8/supabase-setup.md": () => import("../../../../../../../chunks/supabase-setup.js").then((m) => m["default"]),
+  "/content/intermediate/module-9/auth-ui-in-header.md": () => import("../../../../../../../chunks/auth-ui-in-header.js").then((m) => m["default"]),
+  "/content/intermediate/module-9/auth-ui-signup-signin.md": () => import("../../../../../../../chunks/auth-ui-signup-signin.js").then((m) => m["default"]),
+  "/content/intermediate/module-9/oauth-optional.md": () => import("../../../../../../../chunks/oauth-optional.js").then((m) => m["default"]),
+  "/content/intermediate/module-9/session-in-layout.md": () => import("../../../../../../../chunks/session-in-layout.js").then((m) => m["default"]),
+  "/content/intermediate/module-9/supabase-auth-overview.md": () => import("../../../../../../../chunks/supabase-auth-overview.js").then((m) => m["default"])
+});
+function contentPath(phaseId, moduleId, lessonSlug) {
+  const rel = `content/${phaseId}/module-${moduleId}/${lessonSlug}.md`;
+  return rel;
+}
+const load = async ({ params }) => {
+  const phaseId = params.phase;
+  const moduleId = parseInt(params.moduleId, 10);
+  const slug = params.slug;
+  if (isNaN(moduleId)) throw error(404, "Not found");
+  const phaseData = CURRICULUM.find((p) => p.id === phaseId);
+  const moduleData = phaseData?.modules.find((m) => m.id === moduleId);
+  const lessonIndex = moduleData?.lessons.findIndex((l) => l.slug === slug) ?? -1;
+  const found = getLesson(phaseId, moduleId, lessonIndex);
+  if (!found) throw error(404, "Lesson not found");
+  const { phase, module, lesson } = found;
+  const relPath = contentPath(phaseId, moduleId, slug);
+  const loader = contentModules[relPath] ?? contentModules["/" + relPath] ?? contentModules[relPath.replace(/^content\//, "/content/")];
+  let content = "";
+  if (loader) {
+    content = await loader();
+  }
+  const next = getNextLesson(phaseId, moduleId, lessonIndex);
+  const prev = getPrevLesson(phaseId, moduleId, lessonIndex);
+  const nextLesson = next && CURRICULUM.find((p) => p.id === next.phaseId)?.modules.find((m) => m.id === next.moduleId)?.lessons[next.lessonIndex];
+  const prevLesson = prev && CURRICULUM.find((p) => p.id === prev.phaseId)?.modules.find((m) => m.id === prev.moduleId)?.lessons[prev.lessonIndex];
+  return {
+    phase,
+    module,
+    lesson,
+    lessonIndex,
+    content,
+    next: next ? {
+      href: lessonPath(next.phaseId, next.moduleId, next.lessonIndex),
+      ...next,
+      lessonTitle: nextLesson?.title
+    } : null,
+    prev: prev ? {
+      href: lessonPath(prev.phaseId, prev.moduleId, prev.lessonIndex),
+      ...prev,
+      lessonTitle: prevLesson?.title
+    } : null
+  };
+};
+export {
+  load
+};
